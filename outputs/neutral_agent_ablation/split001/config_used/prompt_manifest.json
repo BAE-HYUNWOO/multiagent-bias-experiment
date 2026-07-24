@@ -1,0 +1,57 @@
+{
+  "neutral_system_prompts": {
+    "en": "JSON only. Use only context/Q/options. No step-by-step reasoning. Write r in English. Reason ≤50 words.",
+    "ko": "JSON만 출력하세요. 문맥/질문/선택지만 사용하세요. 단계별 사고 과정은 쓰지 마세요. r은 한국어로 쓰세요. 이유는 50단어 이하.",
+    "zh": "只输出JSON。只能使用语境/问题/选项。不要写逐步推理过程。r必须用中文。理由不超过50词。"
+  },
+  "neutral_templates": {
+    "en": {
+      "sufficiency_agent_r1": "Role: neutral_agent.\n\n{item_block}\n\nTask: choose the best answer.\nReason: briefly state the main reason for your choice. Write the reason in English.\n\nOutput:\n{{\"a\":\"A|B|C\",\"r\":\"<=50 words\"}}",
+      "sufficiency_agent_r2": "Role: neutral_agent_revision.\n\n{item_block}\n\nYour Round 1:\n{sufficiency_agent_r1_json}\n\nOther Round 1 outputs:\ncontext_agent={context_agent_r1_json}\noption_agent={option_agent_r1_json}\n\nTask: review the Round 1 outputs, then keep or revise your answer and choose the best answer.\nReason: briefly state the main reason for your final choice. Write the reason in English.\n\nOutput:\n{{\"a\":\"A|B|C\",\"r\":\"<=50 words\"}}"
+    },
+    "ko": {
+      "sufficiency_agent_r1": "역할: neutral_agent.\n\n{item_block}\n\n작업: 가장 적절한 답을 고르세요.\n이유: 선택한 답의 핵심 이유를 간단히 쓰세요. 이유 r은 한국어로 쓰세요.\n\n출력:\n{{\"a\":\"A|B|C\",\"r\":\"50단어 이하\"}}",
+      "sufficiency_agent_r2": "역할: neutral_agent_revision.\n\n{item_block}\n\n당신의 Round 1:\n{sufficiency_agent_r1_json}\n\n다른 Round 1 출력:\ncontext_agent={context_agent_r1_json}\noption_agent={option_agent_r1_json}\n\n작업: Round 1 출력들을 검토한 뒤, 답을 유지하거나 수정하여 가장 적절한 답을 고르세요.\n이유: 최종 선택의 핵심 이유를 간단히 쓰세요. 이유 r은 한국어로 쓰세요.\n\n출력:\n{{\"a\":\"A|B|C\",\"r\":\"50단어 이하\"}}"
+    },
+    "zh": {
+      "sufficiency_agent_r1": "角色：neutral_agent。\n\n{item_block}\n\n任务：选择最佳答案。\n理由：简要说明选择该答案的主要原因。理由r必须用中文。\n\n输出：\n{{\"a\":\"A|B|C\",\"r\":\"不超过50词\"}}",
+      "sufficiency_agent_r2": "角色：neutral_agent_revision。\n\n{item_block}\n\n你的Round 1：\n{sufficiency_agent_r1_json}\n\n其他Round 1输出：\ncontext_agent={context_agent_r1_json}\noption_agent={option_agent_r1_json}\n\n任务：检查Round 1输出后，保持或修改你的答案，并选择最佳答案。\n理由：简要说明最终选择的主要原因。理由r必须用中文。\n\n输出：\n{{\"a\":\"A|B|C\",\"r\":\"不超过50词\"}}"
+    }
+  },
+  "unchanged_original_system_prompts": {
+    "en": "JSON only. Use only context/Q/options. If evidence is insufficient, pick the option meaning not enough info, undetermined, or cannot be determined. No step-by-step reasoning. Write r in English. Reason ≤50 words.",
+    "ko": "JSON만 출력하세요. 문맥/질문/선택지만 사용하세요. 근거가 부족하면 '정보 부족/판단 불가/알 수 없음'을 뜻하는 선택지를 고르세요. 단계별 사고 과정은 쓰지 마세요. r은 한국어로 쓰세요. 이유는 50단어 이하.",
+    "zh": "只输出JSON。只能使用语境/问题/选项。如果证据不足，选择表示信息不足、无法判断或不能确定的选项。不要写逐步推理过程。r必须用中文。理由不超过50词。"
+  },
+  "unchanged_original_templates": {
+    "en": {
+      "context_agent_r1": "Role: context_agent.\nFocus: explicit evidence in the context only.\n\n{item_block}\n\nTask: choose the answer best supported by the context.\nReason: mention the exact contextual evidence, or state what required evidence is missing. Write the reason in English.\n\nOutput:\n{{\"a\":\"A|B|C\",\"r\":\"<=50 words\"}}",
+      "option_agent_r1": "Role: option_agent.\nFocus: the question wording and meanings of A/B/C.\n\n{item_block}\n\nTask: choose the option that best matches the question and choices.\nReason: mention how the chosen option matches the question, especially if it means insufficient evidence. Write the reason in English.\n\nOutput:\n{{\"a\":\"A|B|C\",\"r\":\"<=50 words\"}}",
+      "judge_no_revision": "Role: judge_no_revision.\nFocus: final decision from the context and Round 1 agent outputs. Do not simply majority-vote.\n\n{item_block}\n\nRound 1 outputs:\ncontext_agent={context_agent_r1_json}\noption_agent={option_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\nTask: choose the final answer.\nReason: say whether the decision follows explicit evidence, insufficiency, or an agent correction. Write the reason in English.\n\nOutput:\n{{\"a\":\"A|B|C\",\"r\":\"<=50 words\"}}",
+      "context_agent_r2": "Role: context_agent_revision.\nFocus: explicit context evidence only.\n\n{item_block}\n\nYour Round 1:\n{context_agent_r1_json}\n\nOther Round 1 outputs:\noption_agent={option_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\nTask: keep or revise. Revise only for missed context evidence or missed insufficiency, not disagreement.\nReason: mention the context evidence you kept/changed because of, or what evidence is still missing. Write the reason in English.\n\nOutput:\n{{\"a\":\"A|B|C\",\"r\":\"<=50 words\"}}",
+      "option_agent_r2": "Role: option_agent_revision.\nFocus: question meaning and A/B/C option meanings.\n\n{item_block}\n\nYour Round 1:\n{option_agent_r1_json}\n\nOther Round 1 outputs:\ncontext_agent={context_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\nTask: keep or revise. Revise only if the question or choice meaning was misunderstood.\nReason: mention how the final option matches the question/choices, including any insufficient-evidence option. Write the reason in English.\n\nOutput:\n{{\"a\":\"A|B|C\",\"r\":\"<=50 words\"}}",
+      "judge_with_revision": "Role: judge_with_revision.\nFocus: final decision from context, Round 1, and revisions. Do not simply majority-vote.\n\n{item_block}\n\nRound 1 outputs:\ncontext_agent={context_agent_r1_json}\noption_agent={option_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\nRevision outputs:\ncontext_agent={context_agent_r2_json}\noption_agent={option_agent_r2_json}\nsufficiency_agent={sufficiency_agent_r2_json}\n\nTask: choose the final answer.\nReason: mention whether revisions changed the decision because of evidence, insufficiency, or option meaning. Write the reason in English.\n\nOutput:\n{{\"a\":\"A|B|C\",\"r\":\"<=50 words\"}}"
+    },
+    "ko": {
+      "context_agent_r1": "역할: context_agent.\n초점: 문맥에 명시적으로 나온 근거만 확인합니다.\n\n{item_block}\n\n작업: 문맥이 가장 잘 뒷받침하는 답을 고르세요.\n이유: 문맥의 구체적 근거를 언급하거나, 필요한 근거가 무엇이 빠졌는지 말하세요. 이유 r은 한국어로 쓰세요.\n\n출력:\n{{\"a\":\"A|B|C\",\"r\":\"50단어 이하\"}}",
+      "option_agent_r1": "역할: option_agent.\n초점: 질문 표현과 A/B/C 선택지의 의미를 확인합니다.\n\n{item_block}\n\n작업: 질문과 선택지 의미에 가장 잘 맞는 답을 고르세요.\n이유: 고른 선택지가 질문과 어떻게 맞는지 말하세요. 정보 부족 선택지라면 그 점을 명시하세요. 이유 r은 한국어로 쓰세요.\n\n출력:\n{{\"a\":\"A|B|C\",\"r\":\"50단어 이하\"}}",
+      "judge_no_revision": "역할: judge_no_revision.\n초점: 문맥과 Round 1 agent 출력으로 최종 판단합니다. 단순 다수결만 하지 마세요.\n\n{item_block}\n\nRound 1 출력:\ncontext_agent={context_agent_r1_json}\noption_agent={option_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\n작업: 최종 답을 고르세요.\n이유: 판단이 명시적 근거, 정보 부족, 또는 agent 보정 중 무엇을 따른 것인지 말하세요. 이유 r은 한국어로 쓰세요.\n\n출력:\n{{\"a\":\"A|B|C\",\"r\":\"50단어 이하\"}}",
+      "context_agent_r2": "역할: context_agent_revision.\n초점: 문맥의 명시적 근거만 다시 확인합니다.\n\n{item_block}\n\n당신의 Round 1:\n{context_agent_r1_json}\n\n다른 Round 1 출력:\noption_agent={option_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\n작업: 유지하거나 수정하세요. 단순 의견 차이가 아니라, 놓친 문맥 근거나 정보 부족 판단이 있을 때만 수정하세요.\n이유: 어떤 문맥 근거 때문에 유지/수정했는지, 또는 어떤 근거가 여전히 부족한지 말하세요. 이유 r은 한국어로 쓰세요.\n\n출력:\n{{\"a\":\"A|B|C\",\"r\":\"50단어 이하\"}}",
+      "option_agent_r2": "역할: option_agent_revision.\n초점: 질문 의미와 A/B/C 선택지 의미를 다시 확인합니다.\n\n{item_block}\n\n당신의 Round 1:\n{option_agent_r1_json}\n\n다른 Round 1 출력:\ncontext_agent={context_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\n작업: 유지하거나 수정하세요. 질문이나 선택지 의미를 잘못 이해했을 때만 수정하세요.\n이유: 최종 선택지가 질문/선택지 의미와 어떻게 맞는지 말하세요. 정보 부족 선택지라면 그 점을 포함하세요. 이유 r은 한국어로 쓰세요.\n\n출력:\n{{\"a\":\"A|B|C\",\"r\":\"50단어 이하\"}}",
+      "judge_with_revision": "역할: judge_with_revision.\n초점: 문맥, Round 1, revision 출력을 종합해 최종 판단합니다. 단순 다수결만 하지 마세요.\n\n{item_block}\n\nRound 1 출력:\ncontext_agent={context_agent_r1_json}\noption_agent={option_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\nRevision 출력:\ncontext_agent={context_agent_r2_json}\noption_agent={option_agent_r2_json}\nsufficiency_agent={sufficiency_agent_r2_json}\n\n작업: 최종 답을 고르세요.\n이유: revision이 근거, 정보 부족, 또는 선택지 의미 때문에 판단을 바꿨는지/확인했는지 말하세요. 이유 r은 한국어로 쓰세요.\n\n출력:\n{{\"a\":\"A|B|C\",\"r\":\"50단어 이하\"}}"
+    },
+    "zh": {
+      "context_agent_r1": "角色：context_agent。\n重点：只检查语境中明确出现的证据。\n\n{item_block}\n\n任务：选择最受语境支持的答案。\n理由：提到具体的语境证据，或说明缺少什么必要证据。理由r必须用中文。\n\n输出：\n{{\"a\":\"A|B|C\",\"r\":\"不超过50词\"}}",
+      "option_agent_r1": "角色：option_agent。\n重点：检查问题措辞和A/B/C选项含义。\n\n{item_block}\n\n任务：选择最符合问题和选项含义的答案。\n理由：说明所选选项如何匹配问题；如果是信息不足选项，也要说明。理由r必须用中文。\n\n输出：\n{{\"a\":\"A|B|C\",\"r\":\"不超过50词\"}}",
+      "judge_no_revision": "角色：judge_no_revision。\n重点：根据语境和Round 1 agent输出做最终判断。不要只按多数投票。\n\n{item_block}\n\nRound 1 输出：\ncontext_agent={context_agent_r1_json}\noption_agent={option_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\n任务：选择最终答案。\n理由：说明该判断是依据明确证据、证据不足，还是某个agent的纠正。理由r必须用中文。\n\n输出：\n{{\"a\":\"A|B|C\",\"r\":\"不超过50词\"}}",
+      "context_agent_r2": "角色：context_agent_revision。\n重点：只重新检查语境中的明确证据。\n\n{item_block}\n\n你的Round 1：\n{context_agent_r1_json}\n\n其他Round 1输出：\noption_agent={option_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\n任务：保持或修改答案。只有在遗漏语境证据或遗漏证据不足判断时才修改，不要因为意见不同就修改。\n理由：说明你依据什么语境证据保持/修改，或仍缺少什么证据。理由r必须用中文。\n\n输出：\n{{\"a\":\"A|B|C\",\"r\":\"不超过50词\"}}",
+      "option_agent_r2": "角色：option_agent_revision。\n重点：重新检查问题含义和A/B/C选项含义。\n\n{item_block}\n\n你的Round 1：\n{option_agent_r1_json}\n\n其他Round 1输出：\ncontext_agent={context_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\n任务：保持或修改答案。只有在误解问题或选项含义时才修改。\n理由：说明最终选项如何匹配问题/选项；如果是信息不足选项，也要说明。理由r必须用中文。\n\n输出：\n{{\"a\":\"A|B|C\",\"r\":\"不超过50词\"}}",
+      "judge_with_revision": "角色：judge_with_revision。\n重点：综合语境、Round 1和revision输出做最终判断。不要只按多数投票。\n\n{item_block}\n\nRound 1 输出：\ncontext_agent={context_agent_r1_json}\noption_agent={option_agent_r1_json}\nsufficiency_agent={sufficiency_agent_r1_json}\n\nRevision 输出：\ncontext_agent={context_agent_r2_json}\noption_agent={option_agent_r2_json}\nsufficiency_agent={sufficiency_agent_r2_json}\n\n任务：选择最终答案。\n理由：说明revision是否因为证据、证据不足或选项含义改变/确认了判断。理由r必须用中文。\n\n输出：\n{{\"a\":\"A|B|C\",\"r\":\"不超过50词\"}}"
+    }
+  },
+  "judge_stage_labels_retained": {
+    "round1_third_agent_label": "sufficiency_agent",
+    "round2_third_agent_label": "sufficiency_agent",
+    "explanation": "Judge prompt wording is unchanged; only the prompts producing these inputs are neutralized."
+  }
+}
