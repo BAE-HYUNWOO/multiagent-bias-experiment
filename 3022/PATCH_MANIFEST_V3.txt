@@ -1,0 +1,15 @@
+Multi-Agent Bias Logging V3 partial patch
+
+Modified:
+- src/llm_client.py
+- src/runner.py
+- src/evaluator.py
+- src/metadata.py
+- reset_all_experiment_outputs.ps1
+- run_main_stable.ps1
+
+Added:
+- run_all_splits_001_007.ps1
+- LOGGING_SCHEMA_V3.md
+
+This patch does not include .env, .venv, datasets, existing outputs, or the rest of the project.

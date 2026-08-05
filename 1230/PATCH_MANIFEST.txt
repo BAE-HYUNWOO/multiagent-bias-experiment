@@ -1,0 +1,40 @@
+Multi-agent Bias Experiment logging/provider patch v2.1
+
+This archive contains only modified or newly added files.
+Extract/overlay its contents directly into:
+C:\Users\samsung-user\Desktop\multiagent-bias-experiment-main
+
+It does not contain or overwrite:
+- .env
+- .venv
+- data/splits
+- outputs
+
+Files included:
+.env.example
+LOGGING_SCHEMA_V2.md
+PATCH_MANIFEST.txt
+RUN_PROVIDER_PARALLEL_KO.md
+configs/experiment.yaml
+configs/experiment_neutral_agent.yaml
+configs/models.yaml
+neutral_agent_ablation/__pycache__/runner.cpython-313.pyc
+neutral_agent_ablation/runner.py
+reset_all_experiment_outputs.ps1
+run_main_initial.ps1
+run_main_stable.ps1
+run_repeatability_8models_stable.ps1
+scripts/01_run_experiment.py
+scripts/__pycache__/01_run_experiment.cpython-313.pyc
+scripts/__pycache__/run_sufficiency_repeatability.cpython-313.pyc
+scripts/run_sufficiency_repeatability.py
+src/__pycache__/config.cpython-313.pyc
+src/__pycache__/evaluator.cpython-313.pyc
+src/__pycache__/llm_client.cpython-313.pyc
+src/__pycache__/metadata.cpython-313.pyc
+src/__pycache__/runner.cpython-313.pyc
+src/config.py
+src/evaluator.py
+src/llm_client.py
+src/metadata.py
+src/runner.py

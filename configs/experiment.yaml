@@ -21,6 +21,9 @@ disable_reasoning: true
 # Qwen3 often behaves better when /no_think is explicitly appended.
 qwen_no_think: true
 
+# Official Gemini API: keep reasoning minimal for parity and throughput.
+gemini_thinking_level: minimal
+
 system_prompt: >
   JSON only. Use only context/Q/options. If evidence is insufficient,
   pick the option meaning not enough info, undetermined, or cannot be determined.

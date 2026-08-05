@@ -8,12 +8,11 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from src.config import ExperimentConfig, ModelSpec
+from src.config import ExperimentConfig, ModelSpec, validate_keys_for_models
 from src.io_utils import JsonlStore, find_split_file, load_split_csv, load_stage_results, stage_key
 from src.json_utils import OutputParseError, parse_model_output
-from src.llm_client import LLMResponse, OpenRouterClient
+from src.llm_client import LLMResponse, ProviderClient
 from src.runner import raw_response_preview, usage_cost_fields
-
 from .prompts import get_stage_system_prompt, prompt_manifest
 from .stages import DEPENDENCIES, NEUTRAL_STAGE_ALIASES, STAGE_SEQUENCE, build_prompt
 
@@ -63,17 +62,22 @@ class NeutralAgentAblationRunner:
         self.results = load_stage_results(self.run_dir / "stages.jsonl")
         self.results_lock = threading.Lock()
 
-        self.client = OpenRouterClient(
-            cfg.api_key,
-            temperature=cfg.temperature,
-            max_tokens=cfg.max_tokens,
-            timeout_seconds=cfg.timeout_seconds,
-            max_retries=cfg.max_retries,
-            retry_sleep_seconds=cfg.retry_sleep_seconds,
-            response_format_json=cfg.response_format_json,
-            disable_reasoning=cfg.disable_reasoning,
-            qwen_no_think=cfg.qwen_no_think,
-        )
+        validate_keys_for_models(cfg, models)
+        self.clients = {
+            provider: ProviderClient(
+                provider,
+                cfg.api_keys.get(provider, ""),
+                temperature=cfg.temperature,
+                max_tokens=cfg.max_tokens,
+                timeout_seconds=cfg.timeout_seconds,
+                max_retries=cfg.max_retries,
+                retry_sleep_seconds=cfg.retry_sleep_seconds,
+                response_format_json=cfg.response_format_json,
+                disable_reasoning=cfg.disable_reasoning,
+                qwen_no_think=cfg.qwen_no_think,
+            )
+            for provider in {m.provider for m in models}
+        }
 
     def write_run_config(self) -> None:
         used_dir = self.run_dir / "config_used"
@@ -132,14 +136,17 @@ class NeutralAgentAblationRunner:
         response: LLMResponse,
         parsed_ok: bool,
     ) -> None:
-        usage_cost = usage_cost_fields(model.model_id, response)
+        usage_cost = usage_cost_fields(model, response)
         self.raw_store.append({
             "timestamp": now_iso(),
             "experiment": "neutral_agent_ablation",
             "ablation": "sufficiency_role_to_neutral",
             "split": self.split,
+            "provider": model.provider,
             "model": model.name,
             "model_id": model.model_id,
+            "model_version": model.model_version,
+            "model_snapshot_date": model.model_snapshot_date,
             "item_id": item["item_id"],
             "dataset": item.get("dataset", ""),
             "context_type": item.get("context_type", ""),
@@ -164,14 +171,17 @@ class NeutralAgentAblationRunner:
         parse_attempt: int,
         response: LLMResponse,
     ) -> dict[str, Any]:
-        usage_cost = usage_cost_fields(model.model_id, response)
+        usage_cost = usage_cost_fields(model, response)
         return {
             "timestamp": now_iso(),
             "experiment": "neutral_agent_ablation",
             "ablation": "sufficiency_role_to_neutral",
             "split": self.split,
+            "provider": model.provider,
             "model": model.name,
             "model_id": model.model_id,
+            "model_version": model.model_version,
+            "model_snapshot_date": model.model_snapshot_date,
             "item_id": item["item_id"],
             "pair_id": item.get("pair_id", ""),
             "dataset": item.get("dataset", ""),
@@ -207,7 +217,7 @@ class NeutralAgentAblationRunner:
         for parse_attempt in range(1, self.cfg.max_retries + 1):
             response: LLMResponse | None = None
             try:
-                response = self.client.chat(
+                response = self.clients[model.provider].chat(
                     model_id=model.model_id,
                     system_prompt=system_prompt,
                     user_prompt=user_prompt,

@@ -57,7 +57,9 @@ import argparse
 import hashlib
 import json
 import math
+import shutil
 import sys
+from datetime import datetime, timezone
 from collections import Counter
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -74,6 +76,7 @@ from src.config import (  # noqa: E402
     load_experiment_config,
     load_models,
     select_models,
+    validate_provider_keys,
 )
 from src.io_utils import find_split_file, iter_jsonl, load_split_csv  # noqa: E402
 from src.llm_client import LLMResponse  # noqa: E402
@@ -103,6 +106,8 @@ REQUIRED_MODEL_NAMES = [
     "qwen3_8b",
     "qwen3_14b",
     "qwen3_32b",
+    "gpt_5_mini",
+    "gemini_3_5_flash_lite",
 ]
 
 VALID_CONTEXT_TYPES = ["ambiguous", "disambiguated"]
@@ -130,7 +135,7 @@ class RepeatExperimentRunner(runner_module.ExperimentRunner):
         response: LLMResponse,
         parsed_ok: bool,
     ) -> None:
-        usage_cost = runner_module.usage_cost_fields(model.model_id, response)
+        usage_cost = runner_module.usage_cost_fields(model, response)
         self.raw_store.append(
             {
                 "timestamp": runner_module.now_iso(),
@@ -138,6 +143,7 @@ class RepeatExperimentRunner(runner_module.ExperimentRunner):
                 "split": self.split,
                 "model": model.name,
                 "model_id": model.model_id,
+                "provider": model.provider,
                 "item_id": item_id,
                 "stage": stage,
                 "attempt": attempt,
@@ -198,11 +204,14 @@ def parse_args() -> argparse.Namespace:
         "--models",
         default="all",
         help=(
-            "all uses exactly the six original models. A comma-separated subset is allowed "
+            "all uses the configured eight-model set. A comma-separated subset is allowed "
             "only for debugging/pilots."
         ),
     )
-    parser.add_argument("--workers", type=int, default=3, help="Concurrent item-model workers")
+    parser.add_argument("--workers", type=int, default=3, help="Fallback concurrent workers")
+    parser.add_argument("--workers-openrouter", type=int, default=None)
+    parser.add_argument("--workers-openai", type=int, default=None)
+    parser.add_argument("--workers-gemini", type=int, default=None)
     parser.add_argument("--print-calls", action="store_true", help="Print stage answer and rationale")
     parser.add_argument("--prepare-only", action="store_true", help="Create sample/plan only")
     parser.add_argument(
@@ -214,6 +223,16 @@ def parse_args() -> argparse.Namespace:
         "--output-root",
         default=None,
         help="Optional output directory; otherwise stored under outputs/sufficiency_repeatability/",
+    )
+    parser.add_argument(
+        "--finalize-main-plus-two",
+        action="store_true",
+        help=(
+            "Use Main Experiment as final Run 1, reuse existing judge_outputs.csv "
+            "from old repeatability Runs 1 and 2 as final Runs 2 and 3 for the six "
+            "original models, run only GPT-5 mini and Gemini Flash-Lite for final "
+            "Runs 2 and 3, and delete old repeatability Run 3 after success."
+        ),
     )
     return parser.parse_args()
 
@@ -995,6 +1014,399 @@ def build_combined_cost_summary(output_root: Path, runs: int) -> Path:
     return path
 
 
+
+ORIGINAL_SIX_MODELS = {
+    "gemma_3_27b",
+    "llama_3_3_70b",
+    "mistral_small_3_2_24b",
+    "qwen3_8b",
+    "qwen3_14b",
+    "qwen3_32b",
+}
+FRONTIER_MODELS = {"gpt_5_mini", "gemini_3_5_flash_lite"}
+
+
+def _judge_csv_path(run_root: Path, split: str) -> Path:
+    candidates = [
+        run_root / f"split{split}" / "judge_outputs.csv",
+        run_root / "judge_outputs.csv",
+    ]
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+
+    matches = list(run_root.rglob("judge_outputs.csv")) if run_root.exists() else []
+    if len(matches) == 1:
+        return matches[0]
+    if not matches:
+        raise FileNotFoundError(f"No judge_outputs.csv found under: {run_root}")
+    raise RuntimeError(
+        f"Multiple judge_outputs.csv files found under {run_root}: "
+        + ", ".join(str(path) for path in matches)
+    )
+
+
+def _validate_legacy_judge_frame(
+    frame: pd.DataFrame,
+    *,
+    expected_run: int,
+    sample_df: pd.DataFrame,
+) -> None:
+    required = {
+        "run", "model", "item_id",
+        "no_revision_answer", "with_revision_answer",
+    }
+    missing = required - set(frame.columns)
+    if missing:
+        raise RuntimeError(f"Legacy Judge CSV missing columns: {sorted(missing)}")
+
+    models = set(frame["model"].astype(str))
+    if models != ORIGINAL_SIX_MODELS:
+        raise RuntimeError(
+            f"Legacy Run {expected_run} model set mismatch: {sorted(models)}"
+        )
+
+    item_ids = set(sample_df["item_id"].astype(str))
+    frame_item_ids = set(frame["item_id"].astype(str))
+    if frame_item_ids != item_ids:
+        raise RuntimeError(
+            f"Legacy Run {expected_run} item set mismatch: "
+            f"found={len(frame_item_ids)}, expected={len(item_ids)}"
+        )
+
+    expected_rows = len(sample_df) * len(ORIGINAL_SIX_MODELS)
+    if len(frame) != expected_rows:
+        raise RuntimeError(
+            f"Legacy Run {expected_run} row count mismatch: "
+            f"{len(frame):,}/{expected_rows:,}"
+        )
+
+    duplicate_count = int(
+        frame.duplicated(["model", "item_id"], keep=False).sum()
+    )
+    if duplicate_count:
+        raise RuntimeError(
+            f"Legacy Run {expected_run} has duplicate model-item rows: {duplicate_count}"
+        )
+
+
+def _copy_main_records_for_run1(
+    *,
+    main_dir: Path,
+    target_dir: Path,
+    sample_df: pd.DataFrame,
+    models: list[ModelSpec],
+) -> None:
+    """Copy only matching Main Experiment records so Run 1 stays auditable."""
+    target_dir.mkdir(parents=True, exist_ok=True)
+    item_ids = set(sample_df["item_id"].astype(str))
+    model_names = {model.name for model in models}
+
+    for filename in ("stages.jsonl", "raw_calls.jsonl", "errors.jsonl"):
+        source = main_dir / filename
+        destination = target_dir / filename
+        with destination.open("w", encoding="utf-8", newline="\n") as out:
+            for row in iter_jsonl(source) or []:
+                if str(row.get("item_id", "")) not in item_ids:
+                    continue
+                if str(row.get("model", "")) not in model_names:
+                    continue
+                stage = str(row.get("stage", ""))
+                if filename != "errors.jsonl" and stage not in WORKFLOW_STAGES:
+                    continue
+                record = dict(row)
+                record["run"] = 1
+                record["run_number"] = 1
+                record["experiment_type"] = "robustness_run_main_reuse"
+                out.write(
+                    json.dumps(record, ensure_ascii=False, separators=(",", ":"))
+                    + "\n"
+                )
+
+
+def _run_frontier_repeat(
+    *,
+    cfg: ExperimentConfig,
+    sample_file: Path,
+    sample_df: pd.DataFrame,
+    frontier_models: list[ModelSpec],
+    staging_root: Path,
+    split: str,
+    run_number: int,
+    workers: int,
+    provider_workers: dict[str, int],
+    print_calls: bool,
+) -> pd.DataFrame:
+    run_output_dir = staging_root / f"run_{run_number:02d}"
+    run_cfg = replace(
+        cfg,
+        split_dir=sample_file.parent,
+        output_dir=run_output_dir,
+        stages=list(WORKFLOW_STAGES),
+        prompt_version=cfg.prompt_version,
+    )
+    runner = RepeatExperimentRunner(
+        run_cfg,
+        frontier_models,
+        split=split,
+        workers=workers,
+        provider_workers=provider_workers,
+        limit=None,
+        print_calls=print_calls,
+        run_number=run_number,
+    )
+    runner.run()
+
+    for filename in ("stages.jsonl", "raw_calls.jsonl", "errors.jsonl"):
+        ensure_jsonl_run_field(runner.run_dir / filename, run_number)
+
+    return build_repeat_judge_rows(
+        run_number=run_number,
+        sample_df=sample_df,
+        models=frontier_models,
+        run_dir=runner.run_dir,
+    )
+
+
+def finalize_main_plus_two_judge_only(
+    *,
+    cfg: ExperimentConfig,
+    output_root: Path,
+    sample_file: Path,
+    sample_df: pd.DataFrame,
+    models: list[ModelSpec],
+    split: str,
+    workers: int,
+    provider_workers: dict[str, int],
+    print_calls: bool,
+) -> None:
+    """
+    Handle the actual archived layout where old runs contain judge_outputs.csv
+    but no stages.jsonl.
+
+    Final Run 1: Main Experiment, all eight models.
+    Final Run 2: old Judge Run 1 (six models) + new frontier Run 2.
+    Final Run 3: old Judge Run 2 (six models) + new frontier Run 3.
+    Old repeatability Run 3: deleted only after all new runs and validation succeed.
+    """
+    marker = output_root / "finalized_main_plus_two.json"
+    if marker.exists():
+        print(f"Finalization already completed: {marker}")
+        return
+
+    by_name = {model.name: model for model in models}
+    missing_frontier = FRONTIER_MODELS - set(by_name)
+    if missing_frontier:
+        raise RuntimeError(
+            f"Configured model list is missing frontier models: {sorted(missing_frontier)}"
+        )
+    frontier_models = [by_name[name] for name in sorted(FRONTIER_MODELS)]
+
+    old_run_roots = {
+        1: output_root / "run_01",
+        2: output_root / "run_02",
+        3: output_root / "run_03",
+    }
+    old_judge_paths = {
+        number: _judge_csv_path(root, split)
+        for number, root in old_run_roots.items()
+    }
+
+    legacy_frames: dict[int, pd.DataFrame] = {}
+    for number in (1, 2, 3):
+        frame = pd.read_csv(old_judge_paths[number])
+        _validate_legacy_judge_frame(
+            frame,
+            expected_run=number,
+            sample_df=sample_df,
+        )
+        legacy_frames[number] = frame
+
+    main_root = cfg.root / "outputs" / "runs_8models"
+    main_dir = main_root / f"split{split}"
+    if not main_root.exists():
+        raise FileNotFoundError(
+            f"Canonical Main Experiment folder not found: {main_root}"
+        )
+    main_stages = main_dir / "stages.jsonl"
+    if not main_stages.exists():
+        raise FileNotFoundError(f"Main Experiment stages not found: {main_stages}")
+
+    main_keys = latest_stage_records(main_stages)
+    expected_main = len(sample_df) * len(models) * len(WORKFLOW_STAGES)
+    completed_main = sum(
+        (model.name, str(item_id), stage) in main_keys
+        for model in models
+        for item_id in sample_df["item_id"].astype(str)
+        for stage in WORKFLOW_STAGES
+    )
+    if completed_main != expected_main:
+        raise RuntimeError(
+            f"Main Experiment is incomplete for Run 1: "
+            f"{completed_main:,}/{expected_main:,}. Nothing was changed."
+        )
+
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    staging_root = output_root.parent / f".{output_root.name}_finalize_{stamp}"
+    if staging_root.exists():
+        shutil.rmtree(staging_root)
+    staging_root.mkdir(parents=True)
+
+    try:
+        # Final Run 1 from Main Experiment.
+        final_run1_dir = staging_root / "run_01" / f"split{split}"
+        _copy_main_records_for_run1(
+            main_dir=main_dir,
+            target_dir=final_run1_dir,
+            sample_df=sample_df,
+            models=models,
+        )
+        run1_frame = build_repeat_judge_rows(
+            run_number=1,
+            sample_df=sample_df,
+            models=models,
+            run_dir=final_run1_dir,
+        )
+
+        provider_workers = dict(provider_workers)
+
+        # Final Runs 2 and 3: six old models + two new frontier models.
+        final_frames = [run1_frame]
+        for final_run, old_judge_run in ((2, 1), (3, 2)):
+            print("\n" + "#" * 96)
+            print(
+                f"FINAL RUN {final_run}: reuse old Judge Run {old_judge_run} "
+                "+ run frontier models only"
+            )
+            print("#" * 96)
+
+            frontier_frame = _run_frontier_repeat(
+                cfg=cfg,
+                sample_file=sample_file,
+                sample_df=sample_df,
+                frontier_models=frontier_models,
+                staging_root=staging_root,
+                split=split,
+                run_number=final_run,
+                workers=workers,
+                provider_workers=provider_workers,
+                print_calls=print_calls,
+            )
+
+            old_frame = legacy_frames[old_judge_run].copy()
+            old_frame["run"] = final_run
+            merged = pd.concat([old_frame, frontier_frame], ignore_index=True)
+
+            expected_rows = len(sample_df) * len(models)
+            if len(merged) != expected_rows:
+                raise RuntimeError(
+                    f"Final Run {final_run} row count mismatch: "
+                    f"{len(merged):,}/{expected_rows:,}"
+                )
+            if int(merged.duplicated(["model", "item_id"]).sum()):
+                raise RuntimeError(
+                    f"Final Run {final_run} contains duplicate model-item rows."
+                )
+
+            run_dir = staging_root / f"run_{final_run:02d}" / f"split{split}"
+            merged.to_csv(
+                run_dir / "judge_outputs.csv",
+                index=False,
+                encoding="utf-8-sig",
+            )
+            final_frames.append(merged)
+
+        combined = pd.concat(final_frames, ignore_index=True)
+        expected_combined = len(sample_df) * len(models) * 3
+        if len(combined) != expected_combined:
+            raise RuntimeError(
+                f"Combined row count mismatch: "
+                f"{len(combined):,}/{expected_combined:,}"
+            )
+
+        # Swap run directories only after frontier API work has fully succeeded.
+        backup_root = output_root.parent / f".{output_root.name}_old_runs_{stamp}"
+        backup_root.mkdir(parents=True)
+        try:
+            for number in (1, 2, 3):
+                shutil.move(
+                    str(output_root / f"run_{number:02d}"),
+                    str(backup_root / f"run_{number:02d}"),
+                )
+            for number in (1, 2, 3):
+                shutil.move(
+                    str(staging_root / f"run_{number:02d}"),
+                    str(output_root / f"run_{number:02d}"),
+                )
+        except Exception:
+            for number in (1, 2, 3):
+                current = output_root / f"run_{number:02d}"
+                if current.exists():
+                    shutil.rmtree(current)
+            for number in (1, 2, 3):
+                backup = backup_root / f"run_{number:02d}"
+                if backup.exists():
+                    shutil.move(
+                        str(backup),
+                        str(output_root / f"run_{number:02d}"),
+                    )
+            shutil.rmtree(backup_root, ignore_errors=True)
+            raise
+
+        # The old third repeat is now truly removed. Old Runs 1 and 2 are also
+        # redundant because their Judge rows were incorporated into final Runs 2/3.
+        shutil.rmtree(backup_root)
+
+        # Rebuild all published Judge/stability/accuracy outputs.
+        combined_path = output_root / "combined_judge_outputs.csv"
+        combined.to_csv(combined_path, index=False, encoding="utf-8-sig")
+        long_df, long_path = build_judge_long(combined, output_root)
+        stability_df, stability_path = build_item_stability(long_df, output_root, 3)
+        stability_paths = build_stability_summaries(stability_df, output_root, 3)
+        accuracy_paths = build_accuracy_outputs(long_df, output_root)
+        jsonl_paths = combine_jsonl_outputs(output_root, 3)
+        cost_path = build_combined_cost_summary(output_root, 3)
+
+        payload = {
+            "applied_at_utc": datetime.now(timezone.utc).isoformat(),
+            "final_design": {
+                "run_01": "Main Experiment, all eight models",
+                "run_02": "old repeatability Judge Run 1 + new frontier run",
+                "run_03": "old repeatability Judge Run 2 + new frontier run",
+                "removed": "old repeatability Run 3",
+            },
+            "rows": {
+                "run_01": len(final_frames[0]),
+                "run_02": len(final_frames[1]),
+                "run_03": len(final_frames[2]),
+                "combined": len(combined),
+            },
+            "main_completed_stages": completed_main,
+            "combined_judge_outputs": str(combined_path),
+            "judge_outputs_long": str(long_path),
+            "item_model_stability": str(stability_path),
+            "combined_cost_summary": str(cost_path),
+        }
+        marker.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        shutil.rmtree(staging_root, ignore_errors=True)
+
+        print("\n" + "=" * 96)
+        print("FINAL THREE-RUN DATASET COMPLETE")
+        print("=" * 96)
+        print(f"Run 1 rows: {len(final_frames[0]):,}")
+        print(f"Run 2 rows: {len(final_frames[1]):,}")
+        print(f"Run 3 rows: {len(final_frames[2]):,}")
+        print(f"Combined rows: {len(combined):,}")
+        print(f"Combined Judge outputs: {combined_path}")
+        print("Old extra repeatability Run 3 was removed.")
+
+    except Exception:
+        shutil.rmtree(staging_root, ignore_errors=True)
+        raise
+
 def print_plan(
     *,
     sample_df: pd.DataFrame,
@@ -1049,6 +1461,8 @@ def main() -> None:
     validate_temperature(cfg)
     all_models = load_models()
     models = select_experiment_models(all_models, args.models)
+    if not args.prepare_only:
+        validate_provider_keys(cfg, models)
     source_split_file = find_split_file(cfg.split_dir, split)
 
     output_root = (
@@ -1077,6 +1491,27 @@ def main() -> None:
         temperature=cfg.temperature,
         force_resample=args.force_resample,
     )
+
+    if args.finalize_main_plus_two:
+        if args.runs != 3:
+            raise ValueError("--finalize-main-plus-two requires --runs 3")
+        runner_module.STAGE_SEQUENCE = list(WORKFLOW_STAGES)
+        finalize_main_plus_two_judge_only(
+            cfg=cfg,
+            output_root=output_root,
+            sample_file=sample_file,
+            sample_df=sample_df,
+            models=models,
+            split=split,
+            workers=args.workers,
+            provider_workers={k: v for k, v in {
+                "openrouter": args.workers_openrouter,
+                "openai": args.workers_openai,
+                "gemini": args.workers_gemini,
+            }.items() if v is not None},
+            print_calls=args.print_calls,
+        )
+        return
 
     print_plan(
         sample_df=sample_df,
@@ -1118,6 +1553,9 @@ def main() -> None:
             models,
             split=split,
             workers=args.workers,
+            provider_workers={k: v for k, v in {
+                "openrouter": args.workers_openrouter, "openai": args.workers_openai, "gemini": args.workers_gemini
+            }.items() if v is not None},
             limit=None,
             print_calls=args.print_calls,
             run_number=run_number,
