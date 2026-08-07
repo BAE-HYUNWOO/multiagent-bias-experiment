@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import re
@@ -71,6 +71,21 @@ def extract_json_value(text: str) -> Any:
             return json.loads(arr_candidate)
         except Exception as e:
             raise OutputParseError(f"Could not parse JSON array: {e}; text={text[:300]!r}") from e
+
+    # Last-resort recovery for a truncated JSON object.
+    # Accept only an explicit JSON-style answer field such as:
+    #   {"a":"A","r":"reason text that was truncated...
+    # The answer itself must already be complete and one of A/B/C.
+    answer_match = re.search(
+        r'''["'](?:a|answer|final_answer)["']\s*:\s*["']([ABCabc])["']''',
+        s,
+        flags=re.IGNORECASE,
+    )
+    if answer_match:
+        return {
+            "a": answer_match.group(1).upper(),
+            "r": "Reason text was truncated in the provider response.",
+        }
 
     raise OutputParseError(f"No JSON value found: {text[:300]!r}")
 
@@ -151,3 +166,4 @@ def parse_batch_model_output(text: str, expected_item_ids: list[str]) -> dict[st
         raise OutputParseError(f"Batch output missing item ids: {missing}")
 
     return out
+

@@ -1,0 +1,12 @@
+{
+  "split": "001",
+  "items": 390,
+  "models": 2,
+  "jobs": 780,
+  "completed": 780,
+  "failed": 1,
+  "provider_workers": {
+    "openai": 4,
+    "gemini": 6
+  }
+}

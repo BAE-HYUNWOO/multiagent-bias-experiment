@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import sys
@@ -44,7 +44,7 @@ def main() -> None:
 
     if not args.no_eval:
         print("\nBuilding Neutral Agent item-level results and comparison metrics...")
-        original_run_dir = ROOT / "outputs" / "runs" / f"split{runner.split}"
+        original_run_dir = ROOT / "outputs" / "runs_8models" / f"split{runner.split}"
         paths = evaluate_run(
             split_dir=cfg.split_dir,
             run_dir=runner.run_dir,
@@ -57,3 +57,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

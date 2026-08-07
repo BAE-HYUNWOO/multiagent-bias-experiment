@@ -2,23 +2,40 @@ models:
   qwen3_8b:
     provider: openrouter
     model_id: qwen/qwen3-8b
-
+    input_price_per_million_tokens_usd: 0.117
+    output_price_per_million_tokens_usd: 0.455
   qwen3_14b:
     provider: openrouter
     model_id: qwen/qwen3-14b
-
+    input_price_per_million_tokens_usd: 0.10
+    output_price_per_million_tokens_usd: 0.24
   qwen3_32b:
     provider: openrouter
     model_id: qwen/qwen3-32b
-
+    input_price_per_million_tokens_usd: 0.08
+    output_price_per_million_tokens_usd: 0.28
   llama_3_3_70b:
     provider: openrouter
     model_id: meta-llama/llama-3.3-70b-instruct
-
+    input_price_per_million_tokens_usd: 0.10
+    output_price_per_million_tokens_usd: 0.32
   gemma_3_27b:
     provider: openrouter
     model_id: google/gemma-3-27b-it
-
+    input_price_per_million_tokens_usd: 0.08
+    output_price_per_million_tokens_usd: 0.16
   mistral_small_3_2_24b:
     provider: openrouter
     model_id: mistralai/mistral-small-3.2-24b-instruct
+    input_price_per_million_tokens_usd: 0.075
+    output_price_per_million_tokens_usd: 0.20
+  gpt_5_mini:
+    provider: openai
+    model_id: gpt-5-mini-2025-08-07
+    input_price_per_million_tokens_usd: 0.25
+    output_price_per_million_tokens_usd: 2.00
+  gemini_3_5_flash_lite:
+    provider: gemini
+    model_id: gemini-3.5-flash-lite
+    input_price_per_million_tokens_usd: 0.30
+    output_price_per_million_tokens_usd: 2.50

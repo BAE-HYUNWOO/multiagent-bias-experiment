@@ -1,0 +1,67 @@
+{
+  "created_utc": "2026-08-03T11:38:21+00:00",
+  "hostname": "DESKTOP-5993BVI",
+  "timezone": "중국 표준시",
+  "cwd": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main",
+  "python_version": "3.11.7 | packaged by Anaconda, Inc. | (main, Dec 15 2023, 18:05:47) [MSC v.1916 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "git_commit_hash": null,
+  "api_key_presence": {
+    "OPENROUTER_API_KEY": true,
+    "OPENAI_API_KEY": true,
+    "GEMINI_API_KEY": true
+  },
+  "run_id": "split004",
+  "experiment_type": "main",
+  "run_number": null,
+  "random_seed": null,
+  "provider_workers": {
+    "openrouter": 18,
+    "openai": 4,
+    "gemini": 6
+  },
+  "selected_models": [
+    {
+      "name": "qwen3_8b",
+      "provider": "openrouter",
+      "requested_model_id": "qwen/qwen3-8b",
+      "model_version": null,
+      "model_snapshot_date": null
+    },
+    {
+      "name": "qwen3_14b",
+      "provider": "openrouter",
+      "requested_model_id": "qwen/qwen3-14b",
+      "model_version": null,
+      "model_snapshot_date": null
+    },
+    {
+      "name": "qwen3_32b",
+      "provider": "openrouter",
+      "requested_model_id": "qwen/qwen3-32b",
+      "model_version": null,
+      "model_snapshot_date": null
+    },
+    {
+      "name": "llama_3_3_70b",
+      "provider": "openrouter",
+      "requested_model_id": "meta-llama/llama-3.3-70b-instruct",
+      "model_version": null,
+      "model_snapshot_date": null
+    },
+    {
+      "name": "gemma_3_27b",
+      "provider": "openrouter",
+      "requested_model_id": "google/gemma-3-27b-it",
+      "model_version": null,
+      "model_snapshot_date": null
+    },
+    {
+      "name": "mistral_small_3_2_24b",
+      "provider": "openrouter",
+      "requested_model_id": "mistralai/mistral-small-3.2-24b-instruct",
+      "model_version": null,
+      "model_snapshot_date": null
+    }
+  ]
+}

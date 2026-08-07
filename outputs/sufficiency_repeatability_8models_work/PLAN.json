@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-08-04T23:55:17.239214+00:00",
+  "same_item_ids_all_runs": true,
+  "n_items": 390,
+  "models": [
+    "gemma_3_27b",
+    "llama_3_3_70b",
+    "mistral_small_3_2_24b",
+    "qwen3_8b",
+    "qwen3_14b",
+    "qwen3_32b",
+    "gpt_5_mini",
+    "gemini_3_5_flash_lite"
+  ],
+  "run1_main_open_stages": 18712,
+  "run1_main_frontier_stages": 3136,
+  "run1_frontier_missing_stages": 3104,
+  "run2_frontier_stages": 6240,
+  "run3_frontier_stages": 6240,
+  "maximum_new_api_stage_calls": 15584
+}

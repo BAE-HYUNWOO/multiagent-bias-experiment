@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import sys
@@ -19,7 +19,7 @@ def main() -> None:
     cfg = load_experiment_config(ROOT / "configs" / "experiment_neutral_agent.yaml")
     split = f"{int(str(args.split).replace('split', '')):03d}"
     run_dir = cfg.output_dir / f"split{split}"
-    original_run_dir = ROOT / "outputs" / "runs" / f"split{split}"
+    original_run_dir = ROOT / "outputs" / "runs_8models" / f"split{split}"
     paths = evaluate_run(
         split_dir=cfg.split_dir,
         run_dir=run_dir,
@@ -32,3 +32,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

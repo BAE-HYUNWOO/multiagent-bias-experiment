@@ -1,0 +1,9 @@
+{
+  "split": "005",
+  "items": 1560,
+  "models": 1,
+  "jobs": 1560,
+  "completed": 1560,
+  "failed": 3,
+  "provider_workers": {}
+}

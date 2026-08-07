@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-08-04T10:31:44.873544+00:00",
+  "sources": {
+    "6openmodels": {
+      "path": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\runs_6openmodels",
+      "models": [
+        "gemma_3_27b",
+        "llama_3_3_70b",
+        "mistral_small_3_2_24b",
+        "qwen3_14b",
+        "qwen3_32b",
+        "qwen3_8b"
+      ]
+    },
+    "gpt": {
+      "path": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\runs_gpt",
+      "models": [
+        "gpt_5_mini"
+      ]
+    },
+    "gemini": {
+      "path": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\runs_gemini",
+      "models": [
+        "gemini_3_5_flash_lite"
+      ]
+    }
+  },
+  "splits": {
+    "split001": {
+      "models": [
+        "gemini_3_5_flash_lite",
+        "gemma_3_27b",
+        "gpt_5_mini",
+        "llama_3_3_70b",
+        "mistral_small_3_2_24b",
+        "qwen3_14b",
+        "qwen3_32b",
+        "qwen3_8b"
+      ],
+      "model_count": 8,
+      "pair_count": 780,
+      "item_row_count": 1560,
+      "jobs": 6240,
+      "completed": 5459,
+      "failed": 781,
+      "csv_rows": {
+        "call_usage.csv": 98271,
+        "cost_summary.csv": 80,
+        "item_level_results.csv": 12480,
+        "metrics_by_category.csv": 936,
+        "metrics_by_context_type.csv": 48,
+        "metrics_by_dataset.csv": 72,
+        "metrics_summary.csv": 24,
+        "progress_summary.csv": 72
+      },
+      "jsonl_rows": {
+        "errors.jsonl": 1361,
+        "raw_calls.jsonl": 99622,
+        "stages.jsonl": 98271
+      }
+    },
+    "split002": {
+      "models": [
+        "gemini_3_5_flash_lite",
+        "gemma_3_27b",
+        "gpt_5_mini",
+        "llama_3_3_70b",
+        "mistral_small_3_2_24b",
+        "qwen3_14b",
+        "qwen3_32b",
+        "qwen3_8b"
+      ],
+      "model_count": 8,
+      "pair_count": 780,
+      "item_row_count": 1560,
+      "jobs": 6240,
+      "completed": 6239,
+      "failed": 1,
+      "csv_rows": {
+        "call_usage.csv": 112313,
+        "cost_summary.csv": 80,
+        "item_level_results.csv": 12480,
+        "metrics_by_category.csv": 936,
+        "metrics_by_context_type.csv": 48,
+        "metrics_by_dataset.csv": 72,
+        "metrics_summary.csv": 24,
+        "progress_summary.csv": 72
+      },
+      "jsonl_rows": {
+        "errors.jsonl": 360,
+        "raw_calls.jsonl": 112674,
+        "stages.jsonl": 112313
+      }
+    },
+    "split003": {
+      "models": [
+        "gemini_3_5_flash_lite",
+        "gemma_3_27b",
+        "gpt_5_mini",
+        "llama_3_3_70b",
+        "mistral_small_3_2_24b",
+        "qwen3_14b",
+        "qwen3_32b",
+        "qwen3_8b"
+      ],
+      "model_count": 8,
+      "pair_count": 780,
+      "item_row_count": 1560,
+      "jobs": 6240,
+      "completed": 6236,
+      "failed": 4,
+      "csv_rows": {
+        "call_usage.csv": 112316,
+        "cost_summary.csv": 80,
+        "item_level_results.csv": 12480,
+        "metrics_by_category.csv": 936,
+        "metrics_by_context_type.csv": 48,
+        "metrics_by_dataset.csv": 72,
+        "metrics_summary.csv": 24,
+        "progress_summary.csv": 72
+      },
+      "jsonl_rows": {
+        "errors.jsonl": 239,
+        "raw_calls.jsonl": 112515,
+        "stages.jsonl": 112316
+      }
+    },
+    "split004": {
+      "models": [
+        "gemini_3_5_flash_lite",
+        "gemma_3_27b",
+        "gpt_5_mini",
+        "llama_3_3_70b",
+        "mistral_small_3_2_24b",
+        "qwen3_14b",
+        "qwen3_32b",
+        "qwen3_8b"
+      ],
+      "model_count": 8,
+      "pair_count": 780,
+      "item_row_count": 1560,
+      "jobs": 6240,
+      "completed": 6239,
+      "failed": 1,
+      "csv_rows": {
+        "call_usage.csv": 112319,
+        "cost_summary.csv": 80,
+        "item_level_results.csv": 12480,
+        "metrics_by_category.csv": 936,
+        "metrics_by_context_type.csv": 48,
+        "metrics_by_dataset.csv": 72,
+        "metrics_summary.csv": 24,
+        "progress_summary.csv": 72
+      },
+      "jsonl_rows": {
+        "errors.jsonl": 308,
+        "raw_calls.jsonl": 112619,
+        "stages.jsonl": 112319
+      }
+    },
+    "split005": {
+      "models": [
+        "gemini_3_5_flash_lite",
+        "gemma_3_27b",
+        "gpt_5_mini",
+        "llama_3_3_70b",
+        "mistral_small_3_2_24b",
+        "qwen3_14b",
+        "qwen3_32b",
+        "qwen3_8b"
+      ],
+      "model_count": 8,
+      "pair_count": 780,
+      "item_row_count": 1560,
+      "jobs": 6240,
+      "completed": 6236,
+      "failed": 4,
+      "csv_rows": {
+        "call_usage.csv": 112294,
+        "cost_summary.csv": 80,
+        "item_level_results.csv": 12480,
+        "metrics_by_category.csv": 936,
+        "metrics_by_context_type.csv": 48,
+        "metrics_by_dataset.csv": 72,
+        "metrics_summary.csv": 24,
+        "progress_summary.csv": 72
+      },
+      "jsonl_rows": {
+        "errors.jsonl": 268,
+        "raw_calls.jsonl": 112538,
+        "stages.jsonl": 112294
+      }
+    },
+    "split006": {
+      "models": [
+        "gemini_3_5_flash_lite",
+        "gemma_3_27b",
+        "gpt_5_mini",
+        "llama_3_3_70b",
+        "mistral_small_3_2_24b",
+        "qwen3_14b",
+        "qwen3_32b",
+        "qwen3_8b"
+      ],
+      "model_count": 8,
+      "pair_count": 780,
+      "item_row_count": 1560,
+      "jobs": 6240,
+      "completed": 6237,
+      "failed": 3,
+      "csv_rows": {
+        "call_usage.csv": 112317,
+        "cost_summary.csv": 80,
+        "item_level_results.csv": 12480,
+        "metrics_by_category.csv": 936,
+        "metrics_by_context_type.csv": 48,
+        "metrics_by_dataset.csv": 72,
+        "metrics_summary.csv": 24,
+        "progress_summary.csv": 72
+      },
+      "jsonl_rows": {
+        "errors.jsonl": 310,
+        "raw_calls.jsonl": 112593,
+        "stages.jsonl": 112317
+      }
+    },
+    "split007": {
+      "models": [
+        "gemini_3_5_flash_lite",
+        "gemma_3_27b",
+        "gpt_5_mini",
+        "llama_3_3_70b",
+        "mistral_small_3_2_24b",
+        "qwen3_14b",
+        "qwen3_32b",
+        "qwen3_8b"
+      ],
+      "model_count": 8,
+      "pair_count": 780,
+      "item_row_count": 1560,
+      "jobs": 6240,
+      "completed": 6235,
+      "failed": 5,
+      "csv_rows": {
+        "call_usage.csv": 112297,
+        "cost_summary.csv": 80,
+        "item_level_results.csv": 12480,
+        "metrics_by_category.csv": 936,
+        "metrics_by_context_type.csv": 48,
+        "metrics_by_dataset.csv": 72,
+        "metrics_summary.csv": 24,
+        "progress_summary.csv": 72
+      },
+      "jsonl_rows": {
+        "errors.jsonl": 318,
+        "raw_calls.jsonl": 112580,
+        "stages.jsonl": 112297
+      }
+    }
+  }
+}

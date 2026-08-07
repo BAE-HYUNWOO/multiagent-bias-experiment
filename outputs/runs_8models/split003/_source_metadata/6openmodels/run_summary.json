@@ -1,0 +1,13 @@
+{
+  "split": "003",
+  "items": 1560,
+  "models": 6,
+  "jobs": 9360,
+  "completed": 9360,
+  "failed": 0,
+  "provider_workers": {
+    "openrouter": 18,
+    "openai": 4,
+    "gemini": 6
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "split": "007",
+  "items": 780,
+  "item_rows": 1560,
+  "models": 8,
+  "model_names": [
+    "gemini_3_5_flash_lite",
+    "gemma_3_27b",
+    "gpt_5_mini",
+    "llama_3_3_70b",
+    "mistral_small_3_2_24b",
+    "qwen3_14b",
+    "qwen3_32b",
+    "qwen3_8b"
+  ],
+  "jobs": 6240,
+  "completed": 6235,
+  "failed": 5,
+  "provider_workers": {},
+  "merged_at": "2026-08-04T10:35:47.108830+00:00",
+  "merged_sources": [
+    "runs_6openmodels",
+    "runs_gpt",
+    "runs_gemini"
+  ]
+}

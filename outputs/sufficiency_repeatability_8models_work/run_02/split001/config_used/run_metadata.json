@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-08-04T23:55:27+00:00",
+  "hostname": "DESKTOP-5993BVI",
+  "timezone": "중국 표준시",
+  "cwd": "C:\\Users\\samsung-user",
+  "python_version": "3.11.7 | packaged by Anaconda, Inc. | (main, Dec 15 2023, 18:05:47) [MSC v.1916 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "git_commit_hash": null,
+  "api_key_presence": {
+    "OPENROUTER_API_KEY": true,
+    "OPENAI_API_KEY": true,
+    "GEMINI_API_KEY": true
+  },
+  "run_id": "split001",
+  "experiment_type": "main",
+  "run_number": null,
+  "random_seed": null,
+  "provider_workers": {
+    "openai": 4,
+    "gemini": 6
+  },
+  "selected_models": [
+    {
+      "name": "gpt_5_mini",
+      "provider": "openai",
+      "requested_model_id": "gpt-5-mini-2025-08-07",
+      "model_version": null,
+      "model_snapshot_date": null
+    },
+    {
+      "name": "gemini_3_5_flash_lite",
+      "provider": "gemini",
+      "requested_model_id": "gemini-3.5-flash-lite",
+      "model_version": null,
+      "model_snapshot_date": null
+    }
+  ]
+}

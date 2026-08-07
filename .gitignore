@@ -25,6 +25,3 @@ Thumbs.db
 # Large experiment outputs
 outputs/**/*.jsonl
 outputs/trash_runs/
-patch_backups/
-node_modules/
-*.zip

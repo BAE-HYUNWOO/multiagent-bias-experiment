@@ -1,0 +1,598 @@
+{
+  "started_at_utc": "2026-08-05T00:36:58.320335+00:00",
+  "canonical": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\runs_8models",
+  "legacy_roots": [
+    "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\runs_6openmodels",
+    "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\runs_gpt",
+    "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\runs_gemini"
+  ],
+  "splits": {
+    "split001": {
+      "stages": {
+        "existing_or_skipped": 98271,
+        "added": 0,
+        "final_logical_records": 98271
+      },
+      "raw_calls": {
+        "existing_or_skipped": 99622,
+        "added": 0,
+        "final_unique_records": 99622
+      },
+      "errors": {
+        "existing_or_skipped": 1361,
+        "added": 0,
+        "final_unique_records": 1361
+      },
+      "evaluated_outputs": {
+        "item_level_results": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split001\\item_level_results.csv",
+        "metrics_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split001\\metrics_summary.csv",
+        "metrics_by_dataset": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split001\\metrics_by_dataset.csv",
+        "metrics_by_category": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split001\\metrics_by_category.csv",
+        "metrics_by_context_type": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split001\\metrics_by_context_type.csv",
+        "progress_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split001\\progress_summary.csv",
+        "call_usage": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split001\\call_usage.csv",
+        "cost_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split001\\cost_summary.csv"
+      }
+    },
+    "split002": {
+      "stages": {
+        "existing_or_skipped": 112313,
+        "added": 0,
+        "final_logical_records": 112313
+      },
+      "raw_calls": {
+        "existing_or_skipped": 112674,
+        "added": 0,
+        "final_unique_records": 112674
+      },
+      "errors": {
+        "existing_or_skipped": 360,
+        "added": 0,
+        "final_unique_records": 360
+      },
+      "evaluated_outputs": {
+        "item_level_results": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split002\\item_level_results.csv",
+        "metrics_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split002\\metrics_summary.csv",
+        "metrics_by_dataset": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split002\\metrics_by_dataset.csv",
+        "metrics_by_category": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split002\\metrics_by_category.csv",
+        "metrics_by_context_type": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split002\\metrics_by_context_type.csv",
+        "progress_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split002\\progress_summary.csv",
+        "call_usage": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split002\\call_usage.csv",
+        "cost_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split002\\cost_summary.csv"
+      }
+    },
+    "split003": {
+      "stages": {
+        "existing_or_skipped": 112316,
+        "added": 0,
+        "final_logical_records": 112316
+      },
+      "raw_calls": {
+        "existing_or_skipped": 112515,
+        "added": 0,
+        "final_unique_records": 112515
+      },
+      "errors": {
+        "existing_or_skipped": 239,
+        "added": 0,
+        "final_unique_records": 239
+      },
+      "evaluated_outputs": {
+        "item_level_results": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split003\\item_level_results.csv",
+        "metrics_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split003\\metrics_summary.csv",
+        "metrics_by_dataset": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split003\\metrics_by_dataset.csv",
+        "metrics_by_category": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split003\\metrics_by_category.csv",
+        "metrics_by_context_type": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split003\\metrics_by_context_type.csv",
+        "progress_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split003\\progress_summary.csv",
+        "call_usage": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split003\\call_usage.csv",
+        "cost_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split003\\cost_summary.csv"
+      }
+    },
+    "split004": {
+      "stages": {
+        "existing_or_skipped": 112319,
+        "added": 0,
+        "final_logical_records": 112319
+      },
+      "raw_calls": {
+        "existing_or_skipped": 112619,
+        "added": 0,
+        "final_unique_records": 112619
+      },
+      "errors": {
+        "existing_or_skipped": 308,
+        "added": 0,
+        "final_unique_records": 308
+      },
+      "evaluated_outputs": {
+        "item_level_results": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split004\\item_level_results.csv",
+        "metrics_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split004\\metrics_summary.csv",
+        "metrics_by_dataset": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split004\\metrics_by_dataset.csv",
+        "metrics_by_category": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split004\\metrics_by_category.csv",
+        "metrics_by_context_type": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split004\\metrics_by_context_type.csv",
+        "progress_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split004\\progress_summary.csv",
+        "call_usage": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split004\\call_usage.csv",
+        "cost_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split004\\cost_summary.csv"
+      }
+    },
+    "split005": {
+      "stages": {
+        "existing_or_skipped": 112294,
+        "added": 0,
+        "final_logical_records": 112294
+      },
+      "raw_calls": {
+        "existing_or_skipped": 112538,
+        "added": 0,
+        "final_unique_records": 112538
+      },
+      "errors": {
+        "existing_or_skipped": 268,
+        "added": 0,
+        "final_unique_records": 268
+      },
+      "evaluated_outputs": {
+        "item_level_results": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split005\\item_level_results.csv",
+        "metrics_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split005\\metrics_summary.csv",
+        "metrics_by_dataset": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split005\\metrics_by_dataset.csv",
+        "metrics_by_category": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split005\\metrics_by_category.csv",
+        "metrics_by_context_type": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split005\\metrics_by_context_type.csv",
+        "progress_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split005\\progress_summary.csv",
+        "call_usage": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split005\\call_usage.csv",
+        "cost_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split005\\cost_summary.csv"
+      }
+    },
+    "split006": {
+      "stages": {
+        "existing_or_skipped": 112317,
+        "added": 0,
+        "final_logical_records": 112317
+      },
+      "raw_calls": {
+        "existing_or_skipped": 112593,
+        "added": 0,
+        "final_unique_records": 112593
+      },
+      "errors": {
+        "existing_or_skipped": 310,
+        "added": 0,
+        "final_unique_records": 310
+      },
+      "evaluated_outputs": {
+        "item_level_results": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split006\\item_level_results.csv",
+        "metrics_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split006\\metrics_summary.csv",
+        "metrics_by_dataset": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split006\\metrics_by_dataset.csv",
+        "metrics_by_category": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split006\\metrics_by_category.csv",
+        "metrics_by_context_type": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split006\\metrics_by_context_type.csv",
+        "progress_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split006\\progress_summary.csv",
+        "call_usage": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split006\\call_usage.csv",
+        "cost_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split006\\cost_summary.csv"
+      }
+    },
+    "split007": {
+      "stages": {
+        "existing_or_skipped": 112297,
+        "added": 0,
+        "final_logical_records": 112297
+      },
+      "raw_calls": {
+        "existing_or_skipped": 112580,
+        "added": 0,
+        "final_unique_records": 112580
+      },
+      "errors": {
+        "existing_or_skipped": 318,
+        "added": 0,
+        "final_unique_records": 318
+      },
+      "evaluated_outputs": {
+        "item_level_results": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split007\\item_level_results.csv",
+        "metrics_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split007\\metrics_summary.csv",
+        "metrics_by_dataset": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split007\\metrics_by_dataset.csv",
+        "metrics_by_category": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split007\\metrics_by_category.csv",
+        "metrics_by_context_type": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split007\\metrics_by_context_type.csv",
+        "progress_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split007\\progress_summary.csv",
+        "call_usage": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split007\\call_usage.csv",
+        "cost_summary": "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\.runs_8models_merge_20260805T003542Z\\split007\\cost_summary.csv"
+      }
+    }
+  },
+  "deleted_legacy_roots": [
+    "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\runs_6openmodels",
+    "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\runs_gpt",
+    "C:\\Users\\samsung-user\\Desktop\\multiagent-bias-experiment-main\\outputs\\runs_gemini"
+  ],
+  "validation": {
+    "splits": {
+      "split001": {
+        "target_stage_keys": 98271,
+        "target_raw_records": 99622,
+        "target_error_records": 1361,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84231,
+            "raw_records": 85506,
+            "error_records": 1285,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 7020,
+            "raw_records": 7096,
+            "error_records": 76,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 7020,
+            "raw_records": 7020,
+            "error_records": 0,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split002": {
+        "target_stage_keys": 112313,
+        "target_raw_records": 112674,
+        "target_error_records": 360,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84233,
+            "raw_records": 84544,
+            "error_records": 310,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14089,
+            "error_records": 49,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14040,
+            "raw_records": 14041,
+            "error_records": 1,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split003": {
+        "target_stage_keys": 112316,
+        "target_raw_records": 112515,
+        "target_error_records": 239,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84240,
+            "raw_records": 84382,
+            "error_records": 142,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14097,
+            "error_records": 57,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14036,
+            "raw_records": 14036,
+            "error_records": 40,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split004": {
+        "target_stage_keys": 112319,
+        "target_raw_records": 112619,
+        "target_error_records": 308,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84240,
+            "raw_records": 84468,
+            "error_records": 228,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14112,
+            "error_records": 72,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14039,
+            "raw_records": 14039,
+            "error_records": 8,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split005": {
+        "target_stage_keys": 112294,
+        "target_raw_records": 112538,
+        "target_error_records": 268,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84231,
+            "raw_records": 84406,
+            "error_records": 175,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14109,
+            "error_records": 69,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14023,
+            "raw_records": 14023,
+            "error_records": 24,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split006": {
+        "target_stage_keys": 112317,
+        "target_raw_records": 112593,
+        "target_error_records": 310,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84240,
+            "raw_records": 84453,
+            "error_records": 223,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14103,
+            "error_records": 63,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14037,
+            "raw_records": 14037,
+            "error_records": 24,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split007": {
+        "target_stage_keys": 112297,
+        "target_raw_records": 112580,
+        "target_error_records": 318,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84224,
+            "raw_records": 84449,
+            "error_records": 236,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14097,
+            "error_records": 57,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14033,
+            "raw_records": 14034,
+            "error_records": 25,
+            "item_model_keys": 1560
+          }
+        }
+      }
+    },
+    "models": [
+      "gemini_3_5_flash_lite",
+      "gemma_3_27b",
+      "gpt_5_mini",
+      "llama_3_3_70b",
+      "mistral_small_3_2_24b",
+      "qwen3_14b",
+      "qwen3_32b",
+      "qwen3_8b"
+    ]
+  },
+  "installed_validation": {
+    "splits": {
+      "split001": {
+        "target_stage_keys": 98271,
+        "target_raw_records": 99622,
+        "target_error_records": 1361,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84231,
+            "raw_records": 85506,
+            "error_records": 1285,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 7020,
+            "raw_records": 7096,
+            "error_records": 76,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 7020,
+            "raw_records": 7020,
+            "error_records": 0,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split002": {
+        "target_stage_keys": 112313,
+        "target_raw_records": 112674,
+        "target_error_records": 360,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84233,
+            "raw_records": 84544,
+            "error_records": 310,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14089,
+            "error_records": 49,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14040,
+            "raw_records": 14041,
+            "error_records": 1,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split003": {
+        "target_stage_keys": 112316,
+        "target_raw_records": 112515,
+        "target_error_records": 239,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84240,
+            "raw_records": 84382,
+            "error_records": 142,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14097,
+            "error_records": 57,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14036,
+            "raw_records": 14036,
+            "error_records": 40,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split004": {
+        "target_stage_keys": 112319,
+        "target_raw_records": 112619,
+        "target_error_records": 308,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84240,
+            "raw_records": 84468,
+            "error_records": 228,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14112,
+            "error_records": 72,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14039,
+            "raw_records": 14039,
+            "error_records": 8,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split005": {
+        "target_stage_keys": 112294,
+        "target_raw_records": 112538,
+        "target_error_records": 268,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84231,
+            "raw_records": 84406,
+            "error_records": 175,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14109,
+            "error_records": 69,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14023,
+            "raw_records": 14023,
+            "error_records": 24,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split006": {
+        "target_stage_keys": 112317,
+        "target_raw_records": 112593,
+        "target_error_records": 310,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84240,
+            "raw_records": 84453,
+            "error_records": 223,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14103,
+            "error_records": 63,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14037,
+            "raw_records": 14037,
+            "error_records": 24,
+            "item_model_keys": 1560
+          }
+        }
+      },
+      "split007": {
+        "target_stage_keys": 112297,
+        "target_raw_records": 112580,
+        "target_error_records": 318,
+        "target_item_model_keys": 12480,
+        "legacy": {
+          "runs_6openmodels": {
+            "stage_keys": 84224,
+            "raw_records": 84449,
+            "error_records": 236,
+            "item_model_keys": 9360
+          },
+          "runs_gpt": {
+            "stage_keys": 14040,
+            "raw_records": 14097,
+            "error_records": 57,
+            "item_model_keys": 1560
+          },
+          "runs_gemini": {
+            "stage_keys": 14033,
+            "raw_records": 14034,
+            "error_records": 25,
+            "item_model_keys": 1560
+          }
+        }
+      }
+    },
+    "models": [
+      "gemini_3_5_flash_lite",
+      "gemma_3_27b",
+      "gpt_5_mini",
+      "llama_3_3_70b",
+      "mistral_small_3_2_24b",
+      "qwen3_14b",
+      "qwen3_32b",
+      "qwen3_8b"
+    ]
+  },
+  "completed_at_utc": "2026-08-05T01:07:08.419629+00:00"
+}
